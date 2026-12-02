@@ -1,59 +1,165 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Bangladesh Club Geneva
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A community-focused, database-backed website for Bangladesh Club Geneva. The application provides a public-facing platform for club information, events, announcements, membership requests, and donation submissions, alongside an administrative dashboard for managing content and submissions.
 
-## About Laravel
+**Repository:** https://github.com/Tanveer-M-Islam/Bangladesh-Club-Geneva
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Overview
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The project brings common club activities into one web application. Visitors can learn about the organization, browse event photos and news, submit membership applications, contact the club, and provide donation details. Administrators can maintain site content and review submitted information through a Filament-powered panel.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+This is a **full-stack Laravel project**. It does not currently claim an integrated AI feature.
 
-## Learning Laravel
+## Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### Public website
+- **Home page:** configurable introductory content, hero slider, featured photo albums, and latest notice.
+- **About the club:** organization information, committee/member listings, speeches, and membership policy.
+- **Gallery:** event albums, album detail pages, and paginated browsing.
+- **News and notices:** club updates with month/year filtering for news and paginated notices.
+- **Membership application:** application form with field validation, member photo, and payment-proof upload.
+- **Donation submission:** donation details form with amount validation and payment-proof upload.
+- **Contact form:** validated visitor messages saved for administrative review.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Administration
+- Filament administration panel for managing website information and submitted records.
+- Resources for membership applications, donations, contact messages, notices, albums, and website settings.
+- Database-backed models, Laravel migrations, server-side validation, and file storage.
 
-## Laravel Sponsors
+> **Payment note:** Donation and membership forms accept payment **proof uploads**. The repository does not implement an online payment gateway or automatic payment verification.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Technology stack
 
-### Premium Partners
+| Layer | Technologies |
+| --- | --- |
+| Backend | PHP 8.2+, Laravel 12 |
+| Frontend | Laravel Blade, HTML, CSS, JavaScript, Tailwind CSS, Alpine.js |
+| Administration | Filament 5 |
+| Database | Eloquent ORM and Laravel migrations; SQLite in the example configuration |
+| Assets and tooling | Vite, npm, Composer |
+| Additional UI | GSAP animations |
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+## Project structure
 
-## Contributing
+```text
+app/
+  Http/Controllers/     # Public form and content controllers
+  Models/               # Eloquent models
+  Filament/Resources/    # Administrative CRUD resources
+database/
+  migrations/           # Database schema
+  seeders/              # Seed data
+resources/views/        # Blade pages and layouts
+routes/web.php          # Public website routes
+public/                 # Public assets
+tests/                  # Laravel tests
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Getting started
 
-## Code of Conduct
+### Prerequisites
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- PHP **8.2 or newer** with the extensions required by Laravel
+- Composer
+- Node.js and npm
+- SQLite (default configuration), or another database supported by Laravel
 
-## Security Vulnerabilities
+### 1. Clone and install dependencies
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+git clone https://github.com/Tanveer-M-Islam/Bangladesh-Club-Geneva.git
+cd Bangladesh-Club-Geneva
+composer install
+npm install
+```
+
+### 2. Configure the environment
+
+Copy `.env.example` to `.env` and generate an application key:
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+On Windows PowerShell, use `Copy-Item .env.example .env` instead of `cp` if preferred.
+
+The example environment uses SQLite (`DB_CONNECTION=sqlite`). Create an empty `database/database.sqlite` file if one does not already exist. For MySQL or another supported database, update the `DB_*` settings in `.env` accordingly.
+
+### 3. Initialize the database and storage
+
+```bash
+php artisan migrate
+php artisan storage:link
+```
+
+The storage link is needed to display publicly stored uploads (such as application photos and proof images).
+
+### 4. Run the application
+
+Run these commands in **separate terminals**:
+
+```bash
+php artisan serve
+```
+
+```bash
+npm run dev
+```
+
+Open **http://127.0.0.1:8000**.
+
+For a production build of frontend assets, use `npm run build`.
+
+### 5. Administrative access
+
+The Filament panel is configured at:
+
+**http://127.0.0.1:8000/filament**
+
+Create an administrator account locally using the Filament CLI:
+
+```bash
+php artisan make:filament-user
+```
+
+Sign in with the account you created. Do not commit your `.env` file or real credentials to Git.
+
+## Application flow
+
+1. A visitor navigates the website and browses club information, notices, news, and albums.
+2. A visitor may submit a membership form, donation details, or a contact message.
+3. Laravel validates the submitted fields, stores the associated records, and saves permitted uploads.
+4. Authorized staff can manage relevant data and website content through the Filament panel.
+
+## Main routes
+
+| Path | Purpose |
+| --- | --- |
+| `/` | Home |
+| `/about-us` | About the organization |
+| `/gallery` | Event albums |
+| `/news` | News and archive filters |
+| `/notice` | Notices |
+| `/be-a-member` | Membership application |
+| `/donation` | Donation information and submission |
+| `/contact` | Contact form |
+| `/filament` | Administrative panel |
+
+## Testing
+
+The repository includes a Laravel test directory. Run the available tests with:
+
+```bash
+php artisan test
+```
+
+A passing test result is **not** claimed here; run the suite in your environment to check the current implementation.
+
+## Project focus
+
+This project demonstrates end-to-end web development: server-rendered interfaces, backend routing, form handling and validation, data persistence, file uploads, content management, and an administrative workflow.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This repository includes the Laravel framework's default licensing information. Check applicable licensing and ownership requirements before redistributing project-specific content or media.
